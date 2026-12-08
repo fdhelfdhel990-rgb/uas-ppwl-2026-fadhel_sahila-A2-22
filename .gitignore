@@ -32,3 +32,4 @@ Thumbs.db
 # Cache alat bantu (bukan bagian proyek)
 /.omc
 /.claude
+node_modules

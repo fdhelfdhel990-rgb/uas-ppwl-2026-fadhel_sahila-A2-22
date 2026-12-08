@@ -19,7 +19,9 @@ class BrandController extends Controller
 
     public function create()
     {
-        return view('admin.brands.form', ['brand' => new Brand]);
+        return view('admin.brands.form', ['brand' => new Brand])
+            ->with('success', 'Merek berhasil diperbarui');
+            
     }
 
     public function store(Request $request)
@@ -42,7 +44,8 @@ class BrandController extends Controller
         ]);
         $brand->update($data);
 
-        return redirect()->route('admin.brands.index');
+        return redirect()->route('admin.brands.index')
+            ->with('success', 'Merek berhasil diperbarui');
     }
 
     public function destroy(Brand $brand)

@@ -51,4 +51,23 @@
         @include('partials.notifikasi')
     </div>
 </div>
+
+<div class="row g-3">
+    @forelse ($photos as $photo)
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <a href="{{ $photo->url }}" data-lightbox="dashboard" data-title="{{ $photo->car->nama_lengkap }}{{ $photo->caption ? ' – '.$photo->caption : '' }}">
+                    <img src="{{ $photo->url }}" class="card-img-top" alt="{{ $photo->caption }}" loading="lazy">
+                </a>
+                <div class="card-body p-2 small">
+                    <a href="{{ route('cars.show', $photo->car) }}" class="fw-semibold text-decoration-none">{{ $photo->car->nama_lengkap }}</a>
+                    <div class="text-muted">{{ $photo->caption }}</div>
+                </div>
+            </div>
+        </div>
+    @empty
+        <div class="col-12"><div class="alert alert-info">Belum ada foto di katalog.</div></div>
+    @endforelse
+</div>
+
 @endsection

@@ -19,7 +19,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/galeri', [HomeController::class, 'galeri'])->name('galeri');
 Route::get('/mobil/{car}', [HomeController::class, 'show'])->name('cars.show'); // {car} = slug (BAB 12)
-Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
 
 // Halaman login & daftar hanya untuk yang belum login
 Route::middleware('guest')->group(function () {
@@ -29,7 +28,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/daftar', [AuthController::class, 'register']);
     Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
     Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
-});
+    Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
+    });
 
 // ===== Semua user yang sudah login =====
 Route::middleware('auth')->group(function () {
