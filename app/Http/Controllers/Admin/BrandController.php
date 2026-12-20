@@ -19,8 +19,8 @@ class BrandController extends Controller
 
     public function create()
     {
-        return view('admin.brands.form', ['brand' => new Brand])
-            ->with('success', 'Merek berhasil diperbarui');
+        return view('admin.brands.form', ['brand' => new Brand]);
+           
             
     }
 
@@ -29,7 +29,8 @@ class BrandController extends Controller
         $data = $request->validate(['name' => 'required|string|max:50|unique:brands,name']);
         Brand::create($data);
 
-        return redirect()->route('admin.brands.index');
+        return redirect()->route('admin.brands.index')
+             ->with('success', 'Merek berhasil ditambah');
     }
 
     public function edit(Brand $brand)

@@ -28,7 +28,6 @@ Route::middleware('guest')->group(function () {
     Route::post('/daftar', [AuthController::class, 'register']);
     Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
     Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
-    Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
     });
 
 // ===== Semua user yang sudah login =====
@@ -47,7 +46,7 @@ Route::middleware(['auth', 'isBuyer'])->prefix('saya')->name('buyer.')->group(fu
 
 // ===== 3. Sisi ADMIN =====
 Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dasboard');
+    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('brands', Admin\BrandController::class)->except('show');
 
@@ -61,6 +60,7 @@ Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(f
     Route::get('orders', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
     Route::get('orders/{order}/ktp', [Admin\OrderController::class, 'document'])->name('orders.document');
+    Route::get('/orders/export', [Admin\OrderController::class, 'export'])->name('orders.export');
 
     Route::resource('users', Admin\UserController::class)->except('show');
 });
